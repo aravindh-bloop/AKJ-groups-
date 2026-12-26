@@ -2227,8 +2227,16 @@ textarea {
 
 @media (max-width: 768px) {
     .about-hero {
-        height: 60vh;
-        min-height: 400px;
+        height: auto;
+        min-height: 0;
+    }
+
+    .about-hero-image-wrapper {
+        padding: 0 1rem;
+    }
+
+    .about-hero-content {
+        padding: 3rem 1rem 3.5rem;
     }
 
     .about-hero-title {
@@ -5093,6 +5101,16 @@ textarea {
     margin-top: 0;
 }
 
+.ps-grid--centered {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.ps-grid--centered .ps-card {
+    flex: 0 1 280px;
+}
+
 .ps-card {
     background: #FFFFFF;
     border-radius: 14px;
@@ -5173,51 +5191,6 @@ textarea {
     color: #9CA3AF;
     line-height: 1.5;
     margin: 0;
-}
-
-/* Concrete Sub-section */
-.ps-sub-section {
-    margin-top: 4.5rem;
-}
-
-.ps-sub-header {
-    display: flex;
-    align-items: flex-start;
-    gap: 1.75rem;
-    margin-bottom: 1.75rem;
-}
-
-.ps-sub-rule {
-    width: 36px;
-    height: 2px;
-    background: #C8922A;
-    margin-top: 0.55rem;
-    flex-shrink: 0;
-}
-
-.ps-sub-label {
-    display: block;
-    font-size: 0.72rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.22em;
-    color: #C8922A;
-    margin-bottom: 0.4rem;
-}
-
-.ps-sub-desc {
-    font-size: 0.88rem;
-    color: #9CA3AF;
-    margin: 0;
-    line-height: 1.65;
-}
-
-.ps-grid--concrete {
-    grid-template-columns: repeat(3, 1fr);
-    background: #EDE8DF;
-    border-radius: 18px;
-    padding: 2rem;
-    gap: 1.5rem;
 }
 
 /* Single Showcase (Lifts) */
@@ -5317,10 +5290,16 @@ textarea {
     .ps-spotlight {
         grid-template-columns: 1fr;
     }
+    .ps-spotlight-badge {
+        position: static;
+        justify-self: center;
+        margin: 1.5rem 1rem 0;
+        text-align: center;
+    }
     .ps-spotlight-logo-wrap {
         border-right: none;
         border-bottom: 1px solid rgba(255,255,255,0.07);
-        min-height: 200px;
+        min-height: 180px;
     }
     .ps-single-showcase {
         grid-template-columns: 1fr;
@@ -5329,9 +5308,6 @@ textarea {
     .ps-single-logo-wrap {
         border-right: none;
         border-bottom: 1px solid rgba(255,255,255,0.07);
-    }
-    .ps-grid--concrete {
-        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
     }
 }
 
@@ -5343,7 +5319,8 @@ textarea {
     .ps-tab          { padding: 1.1rem 1.25rem; }
     .ps-tab-label    { font-size: 0.76rem; }
     .ps-grid         { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
-    .ps-grid--concrete { grid-template-columns: 1fr; }
+    .ps-grid--centered .ps-card { flex: 1 1 100%; }
+    .ps-spotlight-logo-wrap { min-height: 160px; padding: 1.25rem 1.5rem 2rem; }
     .ps-spotlight-content { padding: 2rem; }
     .ps-single-content    { padding: 2rem; }
 }

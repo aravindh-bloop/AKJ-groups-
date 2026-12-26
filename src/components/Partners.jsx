@@ -27,8 +27,8 @@ const Partners = () => {
             id: 'cement',
             num: '02',
             label: 'Cement',
-            fullTitle: 'Cement & Concrete',
-            desc: 'The foundation of structural integrity — premium cements and ready-mix concrete that set, cure, and endure.',
+            fullTitle: 'Cement Partners',
+            desc: 'The foundation of structural integrity — premium cements that set, cure, and endure.',
             spotlight: {
                 name: 'UltraTech Cement',
                 tagline: 'Setting the Standard in Strength',
@@ -41,19 +41,28 @@ const Partners = () => {
                 { name: 'Ramco Cements', tagline: 'Building Confidence', logo: '/assets/partners/ramco.png', initials: 'RC' },
                 { name: 'Dalmia Cements', tagline: 'The Future of Cement', logo: '/assets/partners/dalmia.jpeg', initials: 'DC' },
             ],
-            sub: {
-                title: 'Concrete Division',
-                desc: 'Ready-mix concrete partners ensuring consistent grade, controlled water-cement ratio, and timely delivery to site.',
-                partners: [
-                    { name: 'RDC Concrete', tagline: 'Ready Mix Excellence', logo: '/assets/partners/rdc.jpeg', initials: 'RDC' },
-                    { name: 'Raymix Concrete', tagline: 'Precision in Every Pour', logo: '/assets/partners/raymix.jpeg', initials: 'RMX' },
-                    { name: 'SunX Concrete', tagline: 'Strength in Every Pour', logo: '/assets/partners/sunx.jpeg', initials: 'SXC' },
-                ],
+        },
+        {
+            id: 'concrete',
+            num: '03',
+            label: 'Concrete',
+            fullTitle: 'Concrete Partners',
+            desc: 'Ready-mix concrete partners ensuring consistent grade, controlled water-cement ratio, and timely delivery to site.',
+            spotlight: {
+                name: 'RDC Concrete',
+                tagline: 'Ready Mix Excellence',
+                description: 'RDC Concrete is our flagship ready-mix concrete partner, supporting the consistent grades and dependable supply our projects require. From foundations to structural frames, its ready-mix solutions help keep every pour on track.',
+                logo: '/assets/partners/rdc.jpeg',
+                initials: 'RDC',
             },
+            partners: [
+                { name: 'SunX Concrete', tagline: 'Strength in Every Pour', logo: '/assets/partners/sunx.jpeg', initials: 'SXC' },
+                { name: 'Raymix Concrete', tagline: 'Precision in Every Pour', logo: '/assets/partners/raymix.jpeg', initials: 'RMX' },
+            ],
         },
         {
             id: 'paints',
-            num: '03',
+            num: '04',
             label: 'Paints',
             fullTitle: 'Paints & Finishes',
             desc: 'Color science, protective coatings, and surface engineering that define every wall, ceiling, and facade.',
@@ -67,13 +76,12 @@ const Partners = () => {
             partners: [
                 { name: 'Dulux Paints', tagline: 'British Color Authority', logo: '/assets/partners/dulux.png', initials: 'DX' },
                 { name: 'Berger Paints', tagline: 'Express Colors', logo: '/assets/partners/berger.png', initials: 'BP' },
-                { name: 'Jenson & Nicholson', tagline: 'Premium Specialty Coatings', logo: '/assets/partners/jenson-nicholson.png', initials: 'JN' },
-                { name: 'Greenply', tagline: 'Engineered Wood Panels', logo: '/assets/partners/greenply.png', initials: 'GP' },
+                { name: 'JSW Dulux Limited', tagline: 'Paints & Coatings', logo: '/assets/partners/jsw-dulux.jpeg', initials: 'JD' },
             ],
         },
         {
             id: 'plumbing',
-            num: '04',
+            num: '05',
             label: 'Plumbing',
             fullTitle: 'Plumbing & Sanitaryware',
             desc: 'Precision water systems and luxury bath architecture — from concealed supply lines to sculptural fixtures.',
@@ -87,7 +95,7 @@ const Partners = () => {
         },
         {
             id: 'electrical',
-            num: '05',
+            num: '06',
             label: 'Electrical',
             fullTitle: 'Electrical & Smart Home',
             desc: 'Integrated electrical infrastructure and intelligent home automation from the world\'s most trusted names.',
@@ -100,7 +108,7 @@ const Partners = () => {
         },
         {
             id: 'lifts',
-            num: '06',
+            num: '07',
             label: 'Lifts',
             fullTitle: 'Vertical Transport',
             desc: 'Smooth, silent, and safe vertical mobility engineered for residential and commercial excellence.',
@@ -256,7 +264,7 @@ const Partners = () => {
                         <>
                             <SpotlightCard data={active.spotlight} />
                             {active.partners && active.partners.length > 0 && (
-                                <div className="ps-grid ps-grid--secondary">
+                                <div className={`ps-grid ps-grid--secondary${active.id === 'paints' ? ' ps-grid--centered' : ''}`}>
                                     {active.partners.map((p, i) => (
                                         <PartnerCard key={i} partner={p} />
                                     ))}
@@ -271,24 +279,6 @@ const Partners = () => {
                             {active.partners.map((p, i) => (
                                 <PartnerCard key={i} partner={p} />
                             ))}
-                        </div>
-                    )}
-
-                    {/* Sub-section (Concrete under Cement) */}
-                    {active.sub && (
-                        <div className="ps-sub-section">
-                            <div className="ps-sub-header">
-                                <div className="ps-sub-rule" />
-                                <div>
-                                    <span className="ps-sub-label">{active.sub.title}</span>
-                                    <p className="ps-sub-desc">{active.sub.desc}</p>
-                                </div>
-                            </div>
-                            <div className="ps-grid ps-grid--concrete">
-                                {active.sub.partners.map((p, i) => (
-                                    <PartnerCard key={i} partner={p} />
-                                ))}
-                            </div>
                         </div>
                     )}
 
