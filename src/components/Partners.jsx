@@ -37,8 +37,7 @@ const Partners = () => {
                 initials: 'UTC',
             },
             partners: [
-                { name: 'Coromandel Cements', tagline: 'South India\'s Strength Since Decades', logo: '/assets/partners/coromandel.jpeg', initials: 'CC' },
-                { name: 'Ramco Cements', tagline: 'Building Confidence', logo: '/assets/partners/ramco.png', initials: 'RC' },
+                { name: 'Ramco Cements', tagline: 'Building Confidence', logo: '/assets/partners/ramco-super-grade.jpeg', initials: 'RC' },
                 { name: 'Dalmia Cements', tagline: 'The Future of Cement', logo: '/assets/partners/dalmia.jpeg', initials: 'DC' },
             ],
         },

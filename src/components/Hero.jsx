@@ -12,7 +12,8 @@ const Hero = () => {
             <div className="hero-content">
                 <div className="container">
                     <h1 className="hero-title fade-in-up">Building Dreams Into Reality</h1>
-                    <p className="hero-subtitle fade-in-up delay-1">Your DELIGHT our DEDICATION</p>
+                    <p className="hero-subtitle hero-quality-line fade-in-up delay-1">Quality Materials, Careful Construction</p>
+                    <p className="hero-subtitle fade-in-up delay-2">Your DELIGHT our DEDICATION</p>
                     <div className="hero-buttons fade-in-up delay-2">
                         <a href="#contact" className="btn btn-primary">Get a Quote</a>
                         <a href="#projects" className="btn btn-secondary">View Projects</a>

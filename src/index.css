@@ -289,6 +289,10 @@ body {
     letter-spacing: 0.5px;
 }
 
+.hero-subtitle.hero-quality-line {
+    margin-bottom: 0.4rem;
+}
+
 .hero-buttons {
     display: flex;
     gap: 1.5rem;
