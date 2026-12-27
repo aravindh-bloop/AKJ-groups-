@@ -56,8 +56,9 @@ const Partners = () => {
                 initials: 'RDC',
             },
             partners: [
-                { name: 'SunX Concrete', tagline: 'Strength in Every Pour', logo: '/assets/partners/sunx.jpeg', initials: 'SXC' },
+                { name: 'Sunshine Concrete', tagline: 'Ready-Mix Concrete', logo: '/assets/partners/sunshine-concrete.jpeg', initials: 'SC' },
                 { name: 'Raymix Concrete', tagline: 'Precision in Every Pour', logo: '/assets/partners/raymix.jpeg', initials: 'RMX' },
+                { name: 'SunX Concrete', tagline: 'Strength in Every Pour', logo: '/assets/partners/sunx.jpeg', initials: 'SXC' },
             ],
         },
         {
@@ -74,7 +75,6 @@ const Partners = () => {
                 initials: 'AP',
             },
             partners: [
-                { name: 'Dulux Paints', tagline: 'British Color Authority', logo: '/assets/partners/dulux.png', initials: 'DX' },
                 { name: 'Berger Paints', tagline: 'Express Colors', logo: '/assets/partners/berger.png', initials: 'BP' },
                 { name: 'JSW Dulux Limited', tagline: 'Paints & Coatings', logo: '/assets/partners/jsw-dulux.jpeg', initials: 'JD' },
             ],
@@ -87,15 +87,24 @@ const Partners = () => {
             desc: 'Precision water systems and luxury bath architecture — from concealed supply lines to sculptural fixtures.',
             partners: [
                 { name: 'Jaquar', tagline: 'Artistic Bathroom Architecture', logo: '/assets/partners/jaguar.svg', initials: 'JQ' },
-                { name: 'Kohler', tagline: 'Global Luxury Standards', logo: '/assets/partners/kohler.png', initials: 'K' },
                 { name: 'Parryware', tagline: 'Smart Sanitary Solutions', logo: '/assets/partners/parryware.png', initials: 'PW' },
-                { name: 'Kajaria', tagline: 'Precision Ceramic Tiles', logo: '/assets/partners/kajaria.png', initials: 'KJ' },
+            ],
+        },
+        {
+            id: 'tiles',
+            num: '06',
+            label: 'Tiles',
+            fullTitle: 'Tile Partners',
+            desc: 'Tile partners for durable floors and walls, with finishes for residential and commercial spaces.',
+            partners: [
                 { name: 'Johnson', tagline: 'Signature Ceramic Collections', logo: '/assets/partners/johnson.png', initials: 'J' },
+                { name: 'Somany', tagline: 'Tiles & Surfaces', logo: '/assets/partners/somany.jpeg', initials: 'SO' },
+                { name: 'Kajaria', tagline: 'Precision Ceramic Tiles', logo: '/assets/partners/kajaria.png', initials: 'KJ' },
             ],
         },
         {
             id: 'electrical',
-            num: '06',
+            num: '07',
             label: 'Electrical',
             fullTitle: 'Electrical & Smart Home',
             desc: 'Integrated electrical infrastructure and intelligent home automation from the world\'s most trusted names.',
@@ -108,7 +117,7 @@ const Partners = () => {
         },
         {
             id: 'lifts',
-            num: '07',
+            num: '08',
             label: 'Lifts',
             fullTitle: 'Vertical Transport',
             desc: 'Smooth, silent, and safe vertical mobility engineered for residential and commercial excellence.',
@@ -275,7 +284,7 @@ const Partners = () => {
 
                     {/* Regular grid (no spotlight) */}
                     {!active.spotlight && !active.single && active.partners && (
-                        <div className="ps-grid">
+                        <div className={`ps-grid${active.id === 'plumbing' ? ' ps-grid--centered' : ''}`}>
                             {active.partners.map((p, i) => (
                                 <PartnerCard key={i} partner={p} />
                             ))}
